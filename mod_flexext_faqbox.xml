@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>FlexExt FAQ Accordion</name>
+    <author>FlexExt</author>
+    <creationDate>2026-11</creationDate>
+    <copyright>(C) 2026 FlexExt. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <authorEmail>contact@flexext.dev</authorEmail>
+    <authorUrl>https://flexext.dev</authorUrl>
+    <version>1.0.0</version>
+    <description>MOD_FLEXEXT_FAQBOX_XML_DESC</description>
+    <namespace path="src">FlexExt\Module\FaqBox</namespace>
+
+    <files>
+        <folder module="mod_flexext_faqbox">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>forms</folder>
+        <folder>language</folder>
+        <filename>LICENSE.txt</filename>
+        <filename>README.md</filename>
+    </files>
+
+    <media destination="mod_flexext_faqbox" folder="media">
+        <folder>css</folder>
+        <folder>js</folder>
+    </media>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/mod_flexext_faqbox.ini</language>
+        <language tag="en-GB">en-GB/mod_flexext_faqbox.sys.ini</language>
+        <language tag="pl-PL">pl-PL/mod_flexext_faqbox.ini</language>
+        <language tag="pl-PL">pl-PL/mod_flexext_faqbox.sys.ini</language>
+    </languages>
+
+    <updateservers>
+        <server type="extension" priority="1" name="FlexExt FAQ Accordion Updates">https://flexext.dev/updates/mod_flexext_faqbox.xml</server>
+    </updateservers>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field
+                    name="section_heading"
+                    type="text"
+                    label="MOD_FLEXEXT_FAQBOX_HEADING"
+                    description="MOD_FLEXEXT_FAQBOX_HEADING_DESC"
+                    default=""
+                />
+
+                <field
+                    name="items"
+                    type="subform"
+                    label="MOD_FLEXEXT_FAQBOX_ITEMS"
+                    description="MOD_FLEXEXT_FAQBOX_ITEMS_DESC"
+                    formsource="modules/mod_flexext_faqbox/forms/faqitem.xml"
+                    multiple="true"
+                    min="1"
+                    layout="joomla.form.field.subform.repeatable"
+                />
+
+                <field
+                    name="enable_schema"
+                    type="radio"
+                    label="MOD_FLEXEXT_FAQBOX_SCHEMA"
+                    description="MOD_FLEXEXT_FAQBOX_SCHEMA_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="enable_search"
+                    type="radio"
+                    label="MOD_FLEXEXT_FAQBOX_SEARCH"
+                    description="MOD_FLEXEXT_FAQBOX_SEARCH_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="enable_controls"
+                    type="radio"
+                    label="MOD_FLEXEXT_FAQBOX_CONTROLS"
+                    description="MOD_FLEXEXT_FAQBOX_CONTROLS_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="accordion_mode"
+                    type="list"
+                    label="MOD_FLEXEXT_FAQBOX_MODE"
+                    description="MOD_FLEXEXT_FAQBOX_MODE_DESC"
+                    default="single"
+                >
+                    <option value="single">MOD_FLEXEXT_FAQBOX_MODE_SINGLE</option>
+                    <option value="multi">MOD_FLEXEXT_FAQBOX_MODE_MULTI</option>
+                </field>
+
+                <field
+                    name="open_first"
+                    type="radio"
+                    label="MOD_FLEXEXT_FAQBOX_OPEN_FIRST"
+                    description="MOD_FLEXEXT_FAQBOX_OPEN_FIRST_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="theme_mode"
+                    type="list"
+                    label="MOD_FLEXEXT_FAQBOX_THEME"
+                    description="MOD_FLEXEXT_FAQBOX_THEME_DESC"
+                    default="auto"
+                >
+                    <option value="auto">MOD_FLEXEXT_FAQBOX_THEME_AUTO</option>
+                    <option value="light">MOD_FLEXEXT_FAQBOX_THEME_LIGHT</option>
+                    <option value="dark">MOD_FLEXEXT_FAQBOX_THEME_DARK</option>
+                </field>
+            </fieldset>
+
+            <fieldset name="overview" label="MOD_FLEXEXT_FAQBOX_TAB_OVERVIEW" addfieldprefix="FlexExt\Module\FaqBox\Site\Field">
+                <field
+                    name="overview_panel"
+                    type="faqboxdashboard"
+                    label=""
+                    hiddenLabel="true"
+                />
+            </fieldset>
+        </fields>
+    </config>
+</extension>

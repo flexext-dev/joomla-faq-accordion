@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <field
+        name="question"
+        type="text"
+        label="MOD_FLEXEXT_FAQBOX_ITEM_QUESTION"
+        description="MOD_FLEXEXT_FAQBOX_ITEM_QUESTION_DESC"
+        required="true"
+        filter="string"
+    />
+    <field
+        name="answer"
+        type="textarea"
+        label="MOD_FLEXEXT_FAQBOX_ITEM_ANSWER"
+        description="MOD_FLEXEXT_FAQBOX_ITEM_ANSWER_DESC"
+        rows="4"
+        required="true"
+        filter="safehtml"
+    />
+    <field
+        name="badge"
+        type="text"
+        label="MOD_FLEXEXT_FAQBOX_ITEM_BADGE"
+        description="MOD_FLEXEXT_FAQBOX_ITEM_BADGE_DESC"
+        filter="string"
+    />
+</form>
